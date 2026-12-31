@@ -1,8 +1,10 @@
 name: Daily Khela Predict Update
+
 on:
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -10,8 +12,46 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - run: |
+
+      - name: Fetch matches and update data/matches.json
+        env:
+          APISPORTS_KEY: ${{ secrets.APISPORTS_KEY }}
+        run: |
           mkdir -p data
-          echo '{"updated":"'"$(date -u +%FT%TZ)"'"}' > data/matches.json
-          git config user.name bot && git config user.email bot@users.noreply.github.com
-          git add data/matches.json && git diff --staged --quiet || git commit -m "chore: daily match data update" && git push
+          DATE=$(date -u +%F)
+          curl -sS "https://v3.football.api-sports.io/fixtures?date=${DATE}" \
+            -H "x-apisports-key: ${APISPORTS_KEY}" \
+            -o data/api_response.json
+          python3 -c '
+          import json, datetime
+          with open("data/api_response.json", "r", encoding="utf-8") as f:
+              raw = json.load(f)
+          fixtures = []
+          for item in raw.get("response", []):
+              fixtures.append({
+                  "id": item.get("fixture", {}).get("id"),
+                  "date": item.get("fixture", {}).get("date"),
+                  "status": item.get("fixture", {}).get("status", {}).get("short"),
+                  "league": item.get("league", {}).get("name"),
+                  "home": item.get("teams", {}).get("home", {}).get("name"),
+                  "away": item.get("teams", {}).get("away", {}).get("name"),
+                  "goals_home": item.get("goals", {}).get("home"),
+                  "goals_away": item.get("goals", {}).get("away"),
+              })
+          out = {
+              "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "count": len(fixtures),
+              "matches": fixtures
+          }
+          with open("data/matches.json", "w", encoding="utf-8") as f:
+              json.dump(out, f, ensure_ascii=False, indent=2)
+          '
+          rm -f data/api_response.json
+
+      - name: Commit and push matches.json
+        run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add data/matches.json
+          git diff --staged --quiet || git commit -m "chore: daily match data update"
+          git push

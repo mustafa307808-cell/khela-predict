@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08111f">
+<title>Sports Prediction BD | AI Sports Analytics</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--text:#edf5ff;--muted:#9db0c8;--line:#263a54;--green:#21d49b;--blue:#55a8ff;--gold:#ffc96b;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 20px}.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#18c995,#3f8cff);display:grid;place-items:center;font-size:23px}.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.2px}.actions{display:flex;gap:8px}.btn,.chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 12px;border-radius:11px}.primary{background:var(--green);color:#062219;border:0;font-weight:800}.hero{background:linear-gradient(120deg,#112d3c,#14223d 60%,#1c2850);border:1px solid #25445b;border-radius:20px;padding:22px;margin-bottom:18px}.hero h2{font-size:25px;margin:0 0 8px}.hero p{color:#b8cce0;margin:0;line-height:1.6}.hero .tag{display:inline-block;color:#8ff0cf;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:9px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.stat{background:#0b1b2caa;border:1px solid #34506a;border-radius:13px;padding:12px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:#b6c9dd}.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 15px;border-radius:12px}.tab.active{background:var(--green);color:#062219;border-color:var(--green);font-weight:800}.section{display:none}.section.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 14px}.section-head h2{font-size:19px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filters input,.filters select,.field{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px;min-width:0}.match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.match{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.match-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:14px}.live{color:var(--green);font-weight:800}.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center}.team{font-weight:750}.vs{color:var(--muted);font-size:12px}.meta{color:var(--muted);font-size:11px;margin-top:5px}.prob{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}.prob div{background:var(--panel2);border-radius:9px;padding:8px;text-align:center}.prob b{display:block;color:var(--green);font-size:15px}.prob small{color:var(--muted);font-size:10px}.outline{width:100%;background:transparent;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:10px}.report{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}.report h3{margin:0 0 8px}.report p{color:#c1d0e2;line-height:1.65;font-size:13px}.market{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.market div{background:var(--panel2);padding:12px;border-radius:11px}.market b{display:block;color:var(--green);font-size:18px}.market small{color:var(--muted)}.builder{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:16px}.builder label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.builder select,.builder input{width:100%}.selection{display:flex;align-items:center;justify-content:space-between;background:var(--panel2);padding:10px;border-radius:10px;margin:8px 0;font-size:13px}.result{margin-top:14px;padding:14px;background:#0b2b27;border:1px solid #17614d;border-radius:12px}.result strong{color:var(--green);font-size:22px}.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:14px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 0 10px}
+@media(max-width:650px){.wrap{padding:13px}.match-grid{grid-template-columns:1fr}.hero h2{font-size:21px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px}.stat b{font-size:17px}.brand h1{font-size:15px}.actions .btn{padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">⚽</div><div><h1>SPORTS PREDICTION BD</h1><small>AI POWERED SPORTS ANALYTICS</small></div></div>
+ <div class="actions"><button class="btn" id="langBtn">বাংলা</button><button class="btn" id="themeBtn" aria-label="Theme">☼</button></div>
+</header>
+<section class="hero">
+ <span class="tag">WORLDWIDE SPORTS INSIGHTS</span>
+ <h2>খেলার তথ্য, বিশ্লেষণ ও সম্ভাবনা—এক জায়গায়</h2>
+ <p>ফুটবল ও ক্রিকেটের ম্যাচ বিশ্লেষণ, সম্ভাব্য ফলাফল এবং বিস্তারিত রিপোর্ট দেখুন। তথ্য ও অনিশ্চয়তা বিবেচনা করে সিদ্ধান্ত নিন।</p>
+ <div class="stats"><div class="stat"><b>⚽ Football</b><span>বিশ্বজুড়ে ম্যাচ</span></div><div class="stat"><b>🏏 Cricket</b><span>আন্তর্জাতিক ও ঘরোয়া</span></div><div class="stat"><b>🧠 AI Centre</b><span>বিশ্লেষণ কেন্দ্র</span></div></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="home">হোম</button><button class="tab" data-tab="football">⚽ ফুটবল</button><button class="tab" data-tab="cricket">🏏 ক্রিকেট</button><button class="tab" data-tab="ai">বাংলা AI রিপোর্ট</button><button class="tab" data-tab="multi">Multi Match</button>
+</nav>
+<section class="section active" id="home">
+ <div class="section-head"><h2>স্বাগতম 👋</h2><span class="meta">Sports Prediction BD</span></div>
+ <div class="report"><h3>আজকের স্পোর্টস সেন্টার</h3><p>Football ও Cricket বিভাগ থেকে ম্যাচ বেছে নিয়ে বিশ্লেষণের ডেমো দেখুন। বাস্তব ম্যাচের তথ্য পেতে পরবর্তী ধাপে লাইভ স্পোর্টস API সংযুক্ত করতে হবে।</p><button class="btn primary" onclick="showTab('football')">ফুটবল ম্যাচ দেখুন</button> <button class="btn" onclick="showTab('cricket')">ক্রিকেট দেখুন</button></div>
+ <div class="report"><h3>আমাদের বিশ্লেষণ</h3><div class="market"><div><b>1X2</b><small>জয় / ড্র সম্ভাবনা</small></div><div><b>Goals</b><small>গোলের সম্ভাবনা</small></div><div><b>Cards & Corners</b><small>কার্ড ও কর্নার</small></div><div><b>Runs & Wickets</b><small>রান ও উইকেট</small></div></div></div>
+</section>
+<section class="section" id="football">
+ <div class="section-head"><h2>⚽ World Football</h2><span class="meta">ডেমো ম্যাচ</span></div>
+ <div class="filters"><input id="footballSearch" placeholder="দল বা লীগ খুঁজুন..." oninput="filterMatches()"><select id="leagueFilter" onchange="filterMatches()"><option value="all">সব লীগ</option><option>Premier League</option><option>La Liga</option><option>Saudi Pro League</option></select></div>
+ <div class="match-grid" id="footballMatches">
+ <article class="match" data-league="Premier League" data-search="Arsenal Liverpool"><div class="match-top"><span>Premier League • Demo</span><span class="live">UPCOMING</span></div><div class="teams"><div class="team">🔴 Arsenal</div><div class="vs">VS</div><div class="team">🔴 Liverpool</div></div><div class="meta" style="text-align:center">নমুনা ম্যাচ • বাস্তব ফিক্সচার নয়</div><div class="prob"><div><b>40%</b><small>Arsenal</small></div><div><b>28%</b><small>Draw</small></div><div><b>32%</b><small>Liverpool</small></div></div><button class="outline" onclick="openReport('Arsenal','Liverpool')">বিশ্লেষণ দেখুন</button></article>
+ <article class="match" data-league="La Liga" data-search="Real Madrid Barcelona"><div class="match-top"><span>La Liga • Demo</span><span class="live">UPCOMING</span></div><div class="teams"><div class="team">⚪ Real Madrid</div><div class="vs">VS</div><div class="team">🔵 Barcelona</div></div><div class="meta" style="text-align:center">নমুনা ম্যাচ • বাস্তব ফিক্সচার নয়</div><div class="prob"><div><b>39%</b><small>Real</small></div><div><b>27%</b><small>Draw</small></div><div><b>34%</b><small>Barcelona</small></div></div><button class="outline" onclick="openReport('Real Madrid','Barcelona')">বিশ্লেষণ দেখুন</button></article>
+ <article class="match" data-league="Saudi Pro League" data-search="Al Hilal Al Nassr"><div class="match-top"><span>Saudi Pro League • Demo</span><span class="live">UPCOMING</span></div><div class="teams"><div class="team">🔵 Al Hilal</div><div class="vs">VS</div><div class="team">🟡 Al Nassr</div></div><div class="meta" style="text-align:center">নমুনা ম্যাচ • বাস্তব ফিক্সচার নয়</div><div class="prob"><div><b>36%</b><small>Al Hilal</small></div><div><b>29%</b><small>Draw</small></div><div><b>35%</b><small>Al Nassr</small></div></div><button class="outline" onclick="openReport('Al Hilal','Al Nassr')">বিশ্লেষণ দেখুন</button></article>
+ </div>
+</section>
+<section class="section" id="cricket">
+ <div class="section-head"><h2>🏏 World Cricket</h2><span class="meta">ডেমো বিশ্লেষণ</span></div>
+ <div class="match-grid">
+ <article class="match"><div class="match-top"><span>International T20 • Demo</span><span class="live">SAMPLE</span></div><div class="teams"><div class="team">🇧🇩 Bangladesh</div><div class="vs">VS</div><div class="team">🇮🇳 India</div></div><div class="meta" style="text-align:center">নমুনা ম্যাচ • বাস্তব ফিক্সচার নয়</div><div class="prob"><div><b>42%</b><small>Bangladesh</small></div><div><b>58%</b><small>India</small></div><div><b>168–185</b><small>নমুনা রান</small></div></div><button class="outline" onclick="cricketReport()">বিশ্লেষণ দেখুন</button></article>
+ <article class="match"><div class="match-top"><span>BPL • Demo</span><span class="live">SAMPLE</span></div><div class="teams"><div class="team">🟢 Dhaka</div><div class="vs">VS</div><div class="team">🟠 Chattogram</div></div><div class="meta" style="text-align:center">নমুনা ম্যাচ • বাস্তব ফিক্সচার নয়</div><div class="prob"><div><b>51%</b><small>Dhaka</small></div><div><b>49%</b><small>Chattogram</small></div><div><b>155–175</b><small>নমুনা রান</small></div></div><button class="outline" onclick="cricketReport()">বিশ্লেষণ দেখুন</button></article>
+ </div>
+</section>
+<section class="section" id="ai">
+ <div class="section-head"><h2>🧠 বাংলা AI Prediction Centre</h2></div>
+ <div class="report" id="reportBox"><h3>ম্যাচ রিপোর্ট</h3><p>ফুটবল বা ক্রিকেট বিভাগ থেকে একটি নমুনা ম্যাচের বিশ্লেষণ খুলুন।</p></div>
+ <div class="report"><h3>বিশ্লেষণে অন্তর্ভুক্ত হবে</h3><div class="market"><div><b>1X2</b><small>জয় / ড্র / হার</small></div><div><b>O/U</b><small>গোল বা রান</small></div><div><b>Players</b><small>খেলোয়াড় পারফরম্যান্স</small></div><div><b>Match context</b><small>ফর্ম, ভেন্যু, একাদশ</small></div></div></div>
+</section>
+<section class="section" id="multi">
+ <div class="section-head"><h2>🧩 Multi Match Builder</h2></div>
+ <div class="builder">
+ <p style="color:var(--muted);font-size:13px">একাধিক ম্যাচের সম্ভাবনা একসঙ্গে পর্যালোচনা করুন। এটি বিশ্লেষণ টুল, নিশ্চিত ফলাফল নয়।</p>
+ <label>কতটি ম্যাচ বিশ্লেষণ করবেন?</label><select class="field" id="matchCount"><option>2</option><option>3</option><option>5</option><option>6</option><option>8</option><option>10</option><option>11</option><option>15</option></select>
+ <label>বিশ্লেষণের ধরন</label><select class="field" id="marketType"><option>ম্যাচ বিজয়ী</option><option>গোল / রান</option><option>কার্ড ও কর্নার</option><option>খেলোয়াড় পারফরম্যান্স</option><option>Football + Cricket Mixed</option></select>
+ <button class="btn primary" style="margin-top:14px;width:100%" onclick="buildMulti()">বিশ্লেষণ তৈরি করুন</button>
+ <div id="multiResult"></div>
+ </div>
+</section>
+<div class="note">⚠️ গুরুত্বপূর্ণ: এই সংস্করণটি UI ও interaction demo। এখানে দেখানো ম্যাচ ও শতাংশগুলো কৃত্রিম নমুনা; লাইভ ডেটা বা প্রকৃত AI পূর্বাভাস নয়। বাস্তব বিশ্লেষণের জন্য অনুমোদিত sports data API, backend এবং পরীক্ষিত prediction model সংযুক্ত করতে হবে।</div>
+<footer class="footer">© 2027 Sports Prediction BD • AI Sports Analytics</footer>
+</div>
+<script>
+function showTab(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
+function openReport(a,b){showTab('ai');document.getElementById('reportBox').innerHTML=`<h3>${a} বনাম ${b} — নমুনা বাংলা রিপোর্ট</h3><p>এই ডেমোতে ${a} ও ${b}-এর জন্য কোনো লাইভ ফর্ম, ইনজুরি বা একাদশ ডেটা আনা হয়নি। নিচের সংখ্যাগুলো কেবল UI প্রদর্শনের নমুনা, বাস্তব পূর্বাভাস নয়।</p><div class="market"><div><b>40% / 32%</b><small>নমুনা জয় সম্ভাবনা</small></div><div><b>28%</b><small>নমুনা ড্র সম্ভাবনা</small></div><div><b>2–3</b><small>নমুনা মোট গোল</small></div><div><b>9–11</b><small>নমুনা কর্নার</small></div></div><p>বাস্তব রিপোর্টে সাম্প্রতিক ফর্ম, H2H, সম্ভাব্য একাদশ, খেলোয়াড়ের xG, ইনজুরি, রেফারি ও ভেন্যু ডেটা বিশ্লেষণ করা হবে।</p>`}
+function cricketReport(){showTab('ai');document.getElementById('reportBox').innerHTML='<h3>ক্রিকেট ম্যাচ — নমুনা বাংলা রিপোর্ট</h3><p>বাস্তব পিচ, টস, একাদশ, আবহাওয়া ও খেলোয়াড়ের সাম্প্রতিক পারফরম্যান্স ডেটা ছাড়া নির্ভরযোগ্য রান বা উইকেট পূর্বাভাস দেওয়া যায় না।</p><div class="market"><div><b>42% / 58%</b><small>নমুনা ম্যাচ জয়ের সম্ভাবনা</small></div><div><b>168–185</b><small>নমুনা প্রথম ইনিংস রান</small></div><div><b>42–48</b><small>নমুনা পাওয়ারপ্লে রান</small></div><div><b>T20</b><small>ফরম্যাট</small></div></div>'}
+function filterMatches(){let q=document.getElementById('footballSearch').value.toLowerCase(),l=document.getElementById('leagueFilter').value;document.querySelectorAll('#footballMatches .match').forEach(m=>m.style.display=((l==='all'||m.dataset.league===l)&&m.dataset.search.toLowerCase().includes(q))?'':'none')}
+function buildMulti(){let n=+document.getElementById('matchCount').value,t=document.getElementById('marketType').value;let p=Math.pow(.62,n)*100;document.getElementById('multiResult').innerHTML=`<div class="result"><div>নির্বাচিত ম্যাচ: <b>${n}</b></div><div>বাজার: <b>${t}</b></div><p>শুধু উদাহরণ হিসেবে প্রতিটি নির্বাচনের ৬২% সম্ভাবনা ধরে সরল হিসাব:</p><strong>${p.toFixed(2)}%</strong><p style="font-size:11px">এটি প্রকৃত সম্মিলিত সম্ভাবনা নয়। ম্যাচগুলোর পারস্পরিক নির্ভরতা, বাজার ও বাস্তব ডেটা বিবেচনা না করায় এই সংখ্যাকে পূর্বাভাস হিসেবে ব্যবহার করবেন না।</p></div>`}
+let light=false;document.getElementById('themeBtn').onclick=()=>{light=!light;document.documentElement.style.setProperty('--bg',light?'#edf3f8':'#08111f');document.documentElement.style.setProperty('--panel',light?'#ffffff':'#101d30');document.documentElement.style.setProperty('--panel2',light?'#e4edf5':'#14243a');document.documentElement.style.setProperty('--text',light?'#142235':'#edf5ff');document.documentElement.style.setProperty('--muted',light?'#53677f':'#9db0c8');document.documentElement.style.setProperty('--line',light?'#cbd8e5':'#263a54')};
+document.getElementById('langBtn').onclick=()=>alert('বাংলা UI চালু আছে। English interface পরবর্তী সংস্করণে যুক্ত হবে।');
+</script>
+</body>
+</html>
